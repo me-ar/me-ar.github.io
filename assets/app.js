@@ -1,29 +1,37 @@
 "use strict";
-/* Work areas stated on the public portfolio. No unpublished metrics. */
+/* Work cards. Metrics come from each linked repository. Leave href empty when there is no public code. */
 var PROJECTS=[
  {file:"vision-pipeline",cat:"models",label:"Models",title:"Computer vision pipelines",
   desc:"Pipelines that extract features from packaging dielines into JSON and SVG, built at Manage Artworks.",
-  metric:"Production internship work, 2025",tags:["Computer vision","Python","JSON","SVG"],href:"https://github.com/me-ar",
+  metric:"Production internship work, 2025",tags:["Computer vision","Python","JSON","SVG"],href:"",
   mock:'<div class="mock-lines mono"><span class="k">extract</span>(dieline) - features<br>output <span class="v">json</span> + <span class="v">svg</span><br>pipeline <span class="ok">in production</span></div>'},
  {file:"fastapi-service",cat:"agents",label:"Agents and services",title:"Production FastAPI services",
   desc:"FastAPI services deployed for real-time AI analysis, with AI backend logic for an Adobe Illustrator plugin.",
-  metric:"Deployed in production, 2025",tags:["FastAPI","APIs","Docker","CI"],href:"https://github.com/me-ar",
+  metric:"Deployed in production, 2025",tags:["FastAPI","APIs","Docker","CI"],href:"",
   mock:'<div class="mock-lines mono"><span class="k">POST</span> /analyse - real time<br>backend <span class="v">fastapi</span> - plugin logic<br>service <span class="ok">deployed</span></div>'},
  {file:"dynr-crm",cat:"data",label:"Data products",title:"dynR CRM platform",
   desc:"Live multi-tenant SaaS CRM platform for independent restaurants, founded and built by Adesh.",
   metric:"Live at dynr.co.uk",tags:["SaaS","CRM","React","PostgreSQL"],href:"https://dynr.co.uk",
   mock:'<div class="bars"><i style="height:42%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:72%"></i><i style="height:64%"></i><i class="hot" style="height:92%"></i><i style="height:80%"></i></div>'},
- {file:"ml-llm",cat:"agents",label:"Agents and services",title:"ML and LLM engineering",
-  desc:"Deep learning, retrieval and agents, evaluated against simple baselines so the gains are real.",
-  metric:"Baselines and failure modes stated",tags:["PyTorch","Transformers","LoRA","RAG"],href:"https://github.com/me-ar",
-  mock:'<div class="mock-lines mono"><span class="k">retrieve</span> - rank - generate<br>baseline <span class="v">measured first</span><br>gains <span class="ok">checked, not claimed</span></div>'},
- {file:"data-science",cat:"models",label:"Models",title:"Data science and statistics",
-  desc:"Experiments, forecasting and models that answer a business question, with the uncertainty stated.",
-  metric:"Confidence intervals, not point claims",tags:["A/B testing","Bayesian","Time series","SHAP"],href:"https://github.com/me-ar",
+ {file:"llm-agent-eval",cat:"agents",label:"Agents and services",title:"LLM agent and evaluation harness",
+  desc:"A ReAct agent written without a framework, tested on 30 tasks with every failure grouped by cause.",
+  metric:"Tools raised task success from 6.7% to 50%",tags:["LLM agents","Tool calling","Evaluation","SQL"],href:"https://github.com/me-ar/llm-agent-eval-harness",
+  mock:'<div class="mock-lines mono"><span class="k">agent</span> - tool - observe<br>no tools <span class="v">6.7%</span><br>with tools <span class="ok">50%</span></div>'},
+ {file:"rag-evaluation",cat:"agents",label:"Agents and services",title:"RAG retrieval evaluation",
+  desc:"Five retrieval methods compared on 300 BEIR SciFact queries, plus a FastAPI service that returns cited answers.",
+  metric:"Hybrid search: 96.5% Recall@100",tags:["RAG","Embeddings","BM25","FastAPI"],href:"https://github.com/me-ar/rag-retrieval-evaluation",
+  mock:'<div class="mock-lines mono"><span class="k">recall@100</span><br>bm25 <span class="v">86.6%</span><br>hybrid <span class="ok">96.5%</span></div>'},
+ {file:"intent-lora",cat:"models",label:"Models",title:"Intent classification with LoRA",
+  desc:"DistilBERT, LoRA, sentence embeddings and TF-IDF compared on 77 banking intents.",
+  metric:"Embeddings matched fine-tuning at 6x lower latency",tags:["PyTorch","Transformers","LoRA","NLP"],href:"https://github.com/me-ar/transformer-text-classification",
+  mock:'<div class="mock-lines mono"><span class="k">accuracy</span><br>fine-tuned <span class="v">92.2%</span><br>embeddings <span class="ok">92.7%</span></div>'},
+ {file:"ab-testing",cat:"models",label:"Models",title:"A/B testing toolkit",
+  desc:"A tested Python library for frequentist and Bayesian experiments, used on a 90,000-player mobile game test.",
+  metric:"Found a 0.82 point drop in 7-day retention",tags:["A/B testing","Bayesian","Power analysis","CUPED"],href:"https://github.com/me-ar/ab-testing-toolkit",
   mock:'<div class="bars"><i style="height:52%"></i><i style="height:66%"></i><i style="height:59%"></i><i style="height:78%"></i><i class="hot" style="height:94%"></i><i style="height:84%"></i><i style="height:71%"></i></div>'},
  {file:"backend-sql",cat:"data",label:"Data products",title:"Backend and databases",
   desc:"Backend business modules in ASP.NET and C#, with SQL Server query tuning and stored procedures at PVVN Tek Ventures.",
-  metric:"Software internship, 2024 to 2025",tags:["ASP.NET","C#","SQL Server","SQL"],href:"https://github.com/me-ar",
+  metric:"Software internship, 2024 to 2025",tags:["ASP.NET","C#","SQL Server","SQL"],href:"",
   mock:'<div class="mock-lines mono"><span class="k">query</span> tuned - stored procedures<br>modules <span class="v">asp.net</span> + <span class="v">c#</span><br>database <span class="ok">sql server</span></div>'}
 ];
 document.getElementById("grid").innerHTML=PROJECTS.map(function(p,i){
@@ -32,7 +40,7 @@ document.getElementById("grid").innerHTML=PROJECTS.map(function(p,i){
  +'<div class="card-body"><p class="card-cat">'+p.label+'</p><h3 class="glitch" data-text="'+p.title+'">'+p.title+'</h3><p>'+p.desc+'</p>'
  +'<div class="metrics">'+p.tags.map(function(t){return '<span class="metric">'+t+"</span>"}).join("")+"</div>"
  +'<p class="card-metric">'+p.metric+'</p>'
- +'<a class="card-link" href="'+p.href+'" target="_blank" rel="noopener">Open project <span class="arr">&#8594;</span></a></div></article>';
+ +(p.href?'<a class="card-link" href="'+p.href+'" target="_blank" rel="noopener">Open project <span class="arr">&#8594;</span></a>':'')+'</div></article>';
 }).join("");
 
 var TICK=["Python","PyTorch","SQL","XGBoost","LightGBM","Hugging Face","RAG","LLM agents","FastAPI","Docker","GitHub Actions","A/B testing"];
