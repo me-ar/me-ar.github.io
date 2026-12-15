@@ -40,7 +40,7 @@ document.getElementById("grid").innerHTML=PROJECTS.map(function(p,i){
  +'<div class="card-body"><p class="card-cat">'+p.label+'</p><h3 class="glitch" data-text="'+p.title+'">'+p.title+'</h3><p>'+p.desc+'</p>'
  +'<div class="metrics">'+p.tags.map(function(t){return '<span class="metric">'+t+"</span>"}).join("")+"</div>"
  +'<p class="card-metric">'+p.metric+'</p>'
- +(p.href?'<a class="card-link" href="'+p.href+'" target="_blank" rel="noopener">Open project <span class="arr">&#8594;</span></a>':'')+'</div></article>';
+ +(p.href?'<a class="card-link" href="'+p.href+'" target="_blank" rel="noopener">Open project <span class="arr">&#8594;</span></a>':'<span class="card-link" aria-hidden="true"></span>')+'</div></article>';
 }).join("");
 
 var TICK=["Python","PyTorch","SQL","XGBoost","LightGBM","Hugging Face","RAG","LLM agents","FastAPI","Docker","GitHub Actions","A/B testing"];
