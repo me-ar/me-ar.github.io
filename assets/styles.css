@@ -108,6 +108,7 @@ section{padding:clamp(80px,11vw,144px) 0}
 .sec-head p{max-width:400px;color:var(--muted);font-size:16px;line-height:1.65}
 .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,88px);align-items:start}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.portrait{width:min(340px,100%);height:auto;display:block;border-radius:18px;border:1px solid rgba(94,178,255,.45);box-shadow:0 24px 54px -24px rgba(31,122,224,.55);margin-bottom:28px}
 .about-copy p{color:var(--muted);font-size:17px;line-height:1.75;margin-bottom:20px;max-width:62ch}
 .about-copy p strong{color:var(--ink)}
 .fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;perspective:1400px}
