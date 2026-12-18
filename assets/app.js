@@ -147,7 +147,7 @@ function loop(){
 if(reduced){nav.classList.toggle("scrolled",scrollY>24)}
 else requestAnimationFrame(loop);
 
-/* Red section wipe on in-page navigation. */
+/* Blue section wipe on in-page navigation. */
 (function(){
   var w=document.getElementById("wipe"),wt=document.getElementById("wipeText");
   if(!w||reduced)return;
@@ -186,7 +186,7 @@ if(finePointer&&!reduced){
   });
 }
 
-/* Matrix rain in the dark red palette. One rain engine drives two canvases:
+/* Matrix rain in the dark blue palette. One rain engine drives two canvases:
    a stronger hero layer masked to fade behind the headline, and a subtler
    fixed ambient layer behind the sections. Three depth layers - small slow
    faint glyphs behind larger faster ones, with gentle pointer parallax per
@@ -250,12 +250,12 @@ if(finePointer&&!reduced){
           var y=c.y-j*step+py2*L.par*0.6;
           if(y<-step||y>H)continue;
           if(j===0){
-            ctx.fillStyle="rgba(255,196,188,"+(Math.min(.8,L.alpha*2.6)*alphaScale).toFixed(3)+")";
+            ctx.fillStyle="rgba(188,224,255,"+(Math.min(.8,L.alpha*2.6)*alphaScale).toFixed(3)+")";
           }else{
             var fade=Math.pow(1-j/c.len,1.5);
             ctx.fillStyle=c.layer===0
-              ?"rgba(150,10,4,"+(L.alpha*fade*alphaScale).toFixed(3)+")"
-              :"rgba(225,6,0,"+(L.alpha*fade*alphaScale).toFixed(3)+")";
+              ?"rgba(10,70,150,"+(L.alpha*fade*alphaScale).toFixed(3)+")"
+              :"rgba(31,122,224,"+(L.alpha*fade*alphaScale).toFixed(3)+")";
           }
           ctx.fillText(c.chars[j],x,y);
         }
